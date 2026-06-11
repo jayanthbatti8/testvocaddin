@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>VoC Mobile Bridge</title>
+  <script src="https://microsoft.com" type="text/javascript"></script>
+  <script type="text/javascript">
+    Office.onReady(function () {
+      // System ready
+    });
+
+    function showMobileTaskpane(event) {
+      Office.addin.showAsTaskpane()
+        .then(function() {
+          event.completed(); 
+        })
+        .catch(function(error) {
+          event.completed();
+        });
+    }
+
+    Office.actions.associate("showMobileTaskpane", showMobileTaskpane);
+  </script>
+</head>
+<body>
+</body>
+</html>
